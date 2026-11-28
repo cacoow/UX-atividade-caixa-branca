@@ -1,0 +1,6 @@
+*.class
+/build/
+/demo/
+/estoque.csv
+/movimentacoes.txt
+__pycache__/

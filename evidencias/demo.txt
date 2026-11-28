@@ -1,0 +1,11 @@
+Demonstração em diretório isolado (dados fictícios)
+$ java -cp ../build Principal consultar A
+Saldo: 10
+$ java -cp ../build Principal sair A 7
+Saída registrada: true
+$ java -cp ../build Principal consultar A
+Saldo: 3
+$ java -cp ../build Principal sair A 4
+Saída registrada: false
+$ cat movimentacoes.txt
+A;7

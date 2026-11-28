@@ -1,0 +1,2 @@
+consultarQuantidade: N=11, E=16, P=1, V(G)=7, posto=7
+registrarSaida: N=10, E=13, P=1, V(G)=5, posto=5

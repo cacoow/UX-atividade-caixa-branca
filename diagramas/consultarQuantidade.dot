@@ -1,0 +1,35 @@
+digraph consultar {
+  graph [label="Grafo de fluxo de controle | consultarQuantidade (original)\nN = 11   E = 16   P = 1   V(G) = 7", labelloc=t, fontsize=18, fontname="DejaVu Sans", bgcolor=white, pad=0.22, nodesep=0.50, ranksep=0.55];
+  node [shape=box, style="rounded,filled", fillcolor="#EFF6FF", color="#365B82", fontname="DejaVu Sans", fontsize=11, margin="0.13,0.09"];
+  edge [color="#365B82", fontname="DejaVu Sans", fontsize=10, arrowsize=0.75];
+  C1 [label="C1 · Entrada", shape=oval, fillcolor="#DFEDE6"];
+  C2 [label="C2 · quantidade = 0\n(l. 11)"];
+  subgraph cluster_try {
+    label="try (linhas 12–21)"; fontsize=11; color="#A7C1DB"; style="rounded,dashed";
+    C3 [label="C3 · Abrir leitor; declarar linha\n(l. 13–14)"];
+    C4 [label="C4 · readLine() != null?\n(l. 15)",shape=diamond,fillcolor="#FFF3CE"];
+    C5 [label="C5 · split(\";\")\n(l. 16)"];
+    C6 [label="C6 · colunas[0].equals(codigo)?\n(l. 17)",shape=diamond,fillcolor="#FFF3CE"];
+    C7 [label="C7 · parseInt(colunas[1]); atribuir\n(l. 18)"];
+    C8 [label="C8 · break\n(l. 19)"];
+  }
+  C9 [label="C9 · catch IOException\n(erro ignorado, l. 22–24)",fillcolor="#FEE2E2",color="#B24A42"];
+  C10 [label="C10 · return quantidade\n(l. 25)"];
+  C11 [label="C11 · Saída única\n(normal ou excepcional)",shape=oval,fillcolor="#DFEDE6"];
+  C1 -> C2;
+  C2 -> C3;
+  C3 -> C4 [label="abriu"];
+  C3 -> C9 [label="IOException", color="#B24A42",fontcolor="#B24A42",style=dashed];
+  C4 -> C5 [label="sim: linha"];
+  C4 -> C10 [label="não: EOF"];
+  C4 -> C9 [label="IOException",color="#B24A42",fontcolor="#B24A42",style=dashed];
+  C5 -> C6;
+  C6 -> C7 [label="sim"];
+  C6 -> C4 [label="não: próxima linha"];
+  C6 -> C11 [label="AIOOBE (índice 0)",color="#B24A42",fontcolor="#B24A42",style=dashed];
+  C7 -> C8 [label="conversão OK"];
+  C7 -> C11 [label="AIOOBE (índice 1) / NFE",color="#B24A42",fontcolor="#B24A42",style=dashed];
+  C8 -> C10;
+  C9 -> C10;
+  C10 -> C11;
+}
