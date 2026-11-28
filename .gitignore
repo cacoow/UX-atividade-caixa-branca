@@ -4,3 +4,6 @@
 /estoque.csv
 /movimentacoes.txt
 __pycache__/
+
+# Arquivos temporários de bloqueio do Excel/Office
+~$*

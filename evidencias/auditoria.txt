@@ -1,0 +1,10 @@
+Original: 46 linhas; SHA-256 do texto LF confere com a cópia de referência.
+Planilha: 5 abas; 8 itens oficiais + 17 complementares = 25; 18 achados completos.
+Severidades: Baixa=1, Média=3, Alta=10, Crítica=4
+Modelo: 8 perguntas preservadas; apenas sheet5.xml difere; 4 outras abas e demais componentes idênticos.
+Grafos e independência: consultarQuantidade: N=11, E=16, P=1, V(G)=7, posto=7 | registrarSaida: N=10, E=13, P=1, V(G)=5, posto=5
+Matriz: 47 casos únicos, 93 registros de execução; resultados CSV, README e log coerentes.
+original: planejados=46, passou=6, falhou=40, não executado=0
+revisado: planejados=47, passou=47, falhou=0, não executado=0
+Caminhos básicos exercitados (inferência por fixture e resultado): 12/12.
+Verificações do pacote: OK. Sem arquivo temporário de bloqueio do Office.

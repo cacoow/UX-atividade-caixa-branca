@@ -2,15 +2,16 @@ openjdk version "21.0.13.1" 2026-11-17
 OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
 OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
 Compilação: java -m jdk.compiler/com.sun.tools.javac.Main (original e revisado isolados)
-Fixtures Linux: falha de read=False; /dev/full=True
+Fixtures Linux: falha de read=True; /dev/full=True; descritores=True
 
 === ORIGINAL ===
+Pré-teste CT05 (mesmo BufferedReader/FileReader): abertura=OK;readLine=IOException
 Pré-teste CT18 (mesmo FileWriter): abertura=OK;write=IOException
 CT01 | FALHOU | esperado: ex=NoSuchElementException | observado: saldo=0
 CT02 | PASSOU | esperado: saldo=10 | observado: saldo=10
 CT03 | FALHOU | esperado: ex=NoSuchElementException | observado: saldo=0
 CT04 | FALHOU | esperado: ex=UncheckedIOException | observado: saldo=0
-CT05 | NÃO EXECUTADO | esperado: ex=UncheckedIOException | observado: fixture externa indisponível
+CT05 | FALHOU | esperado: ex=UncheckedIOException | observado: saldo=0
 CT06 | FALHOU | esperado: ex=IllegalStateException | observado: ex=ArrayIndexOutOfBoundsException
 CT07 | FALHOU | esperado: ex=IllegalStateException | observado: ex=ArrayIndexOutOfBoundsException
 CT08 | FALHOU | esperado: ex=IllegalStateException | observado: ex=NumberFormatException
@@ -37,13 +38,28 @@ CT28 | FALHOU | esperado: ex=IllegalStateException | observado: saldo=10
 CT29 | FALHOU | esperado: ex=UncheckedIOException;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
 CT30 | FALHOU | esperado: ex=IllegalStateException | observado: ex=NumberFormatException
 CT32 | FALHOU | esperado: primeira=true;saldo=7;segunda=true;ultima=A;log=A;3|A;4| | observado: primeira=true;saldo=10;segunda=true;ultima=A;log=
+CT33 | FALHOU | esperado: ex=IllegalStateException | observado: saldo=10
+CT34 | FALHOU | esperado: ex=IllegalStateException | observado: saldo=10
+CT35 | FALHOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT36 | FALHOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT37 | FALHOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT38 | FALHOU | esperado: ex=IllegalStateException | observado: saldo=10
+CT39 | FALHOU | esperado: ex=IllegalStateException | observado: saldo=10
+CT40 | FALHOU | esperado: aceitas=1;saldo=3;estadosCorretos=true;log=A;7| | observado: aceitas=2;saldo=10;estadosCorretos=true;log=
+CT41 | FALHOU | esperado: saldo=10;leitoresAbertos=0 | observado: saldo=10;leitoresAbertos=1
+CT42 | FALHOU | esperado: retorno=true;ultima=A;log=A;2147483647| | observado: retorno=true;ultima=A;log=
+CT43 | FALHOU | esperado: ex=IllegalStateException | observado: ex=ArrayIndexOutOfBoundsException
+CT44 | FALHOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT45 | PASSOU | esperado: retorno=false;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT46 | FALHOU | esperado: retorno=true;ultima=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;log=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;1| | observado: retorno=true;ultima=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;log=
+CT47 | FALHOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: retorno=true;ultima=<longo>;log=
 
 === REVISADO ===
 CT01 | PASSOU | esperado: ex=NoSuchElementException | observado: ex=NoSuchElementException
 CT02 | PASSOU | esperado: saldo=10 | observado: saldo=10
 CT03 | PASSOU | esperado: ex=NoSuchElementException | observado: ex=NoSuchElementException
 CT04 | PASSOU | esperado: ex=UncheckedIOException | observado: ex=UncheckedIOException
-CT05 | NÃO EXECUTADO | esperado: ex=UncheckedIOException | observado: fixture externa indisponível
+CT05 | PASSOU | esperado: ex=UncheckedIOException | observado: ex=UncheckedIOException
 CT06 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
 CT07 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
 CT08 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
@@ -70,8 +86,23 @@ CT28 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateE
 CT29 | PASSOU | esperado: ex=UncheckedIOException;ultima=;log=<ausente> | observado: ex=UncheckedIOException;ultima=;log=<ausente>
 CT30 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
 CT32 | PASSOU | esperado: primeira=true;saldo=7;segunda=true;ultima=A;log=A;3|A;4| | observado: primeira=true;saldo=7;segunda=true;ultima=A;log=A;3|A;4|
+CT33 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
+CT34 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
+CT35 | PASSOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: ex=IllegalArgumentException;ultima=;log=<ausente>
+CT36 | PASSOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: ex=IllegalArgumentException;ultima=;log=<ausente>
+CT37 | PASSOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: ex=IllegalArgumentException;ultima=;log=<ausente>
+CT38 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
+CT39 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
+CT40 | PASSOU | esperado: aceitas=1;saldo=3;estadosCorretos=true;log=A;7| | observado: aceitas=1;saldo=3;estadosCorretos=true;log=A;7|
+CT41 | PASSOU | esperado: saldo=10;leitoresAbertos=0 | observado: saldo=10;leitoresAbertos=0
+CT42 | PASSOU | esperado: retorno=true;ultima=A;log=A;2147483647| | observado: retorno=true;ultima=A;log=A;2147483647|
+CT43 | PASSOU | esperado: ex=IllegalStateException | observado: ex=IllegalStateException
+CT44 | PASSOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: ex=IllegalArgumentException;ultima=;log=<ausente>
+CT45 | PASSOU | esperado: retorno=false;ultima=;log=<ausente> | observado: retorno=false;ultima=;log=<ausente>
+CT46 | PASSOU | esperado: retorno=true;ultima=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;log=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;1| | observado: retorno=true;ultima=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;log=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA;1|
+CT47 | PASSOU | esperado: ex=IllegalArgumentException;ultima=;log=<ausente> | observado: ex=IllegalArgumentException;ultima=;log=<ausente>
 CT31 | PASSOU | esperado: ex=UncheckedIOException;saldo=10;ultima=;log=ausente | observado: ex=UncheckedIOException;saldo=10;ultima=;log=ausente
 
 === RESUMO (oráculo: comportamento desejado) ===
-original: PASSOU=5, FALHOU=25, NÃO EXECUTADO=1
-revisado: PASSOU=31, FALHOU=0, NÃO EXECUTADO=1
+original: PASSOU=6, FALHOU=40, NÃO EXECUTADO=0
+revisado: PASSOU=47, FALHOU=0, NÃO EXECUTADO=0
